@@ -1,0 +1,66 @@
+lec 22
+what is time complexity ?
+-> calcualting time taken by a program to run depending on input size 
+-> it foes not measure actual time but measures growth of operations 
+
+what is space complexity ?
+-> extra memory code uses 
+
+what is big O notation 
+-> upper bound of a function - worst case 
+
+omega - best case 
+theta - average case 
+
+
+time complexity 
+
+O(1) -> constant time ->
+ System.out.println("hello")
+
+O(n) -> linear time -> 
+for (int i = 0; i < n; i++) {
+    System.out.println(i);
+}
+
+O(n^2) -> quadratic time -> 
+for (int i = 0; i < n; i++) {
+    for (int j = 0; j < n; j++) {
+        System.out.println(i + " " + j);
+    }
+}
+
+O(log n) -> logarithmic time -> 
+while(n > 0) {
+    n = n / 2;
+}
+
+O(n log n) -> linear logarithmic time -> 
+
+for(int i=1; i<n; i*=2) {
+    for(int j=1; j<n; j*=2) {
+        System.out.println(i + " " + j);  
+    } 
+}
+
+
+space complexity 
+O(1) -> constant space -> int a = 5;
+
+O(n) -> linear space -> int[] arr = new int[5];
+
+O(n^2) -> quadratic space -> int[][] arr = new int[5][5];
+
+
+e.g. - linear search -> best case O(1) worst case O(n) average case O(n)
+       binary search -> best case O(1) worst case O(log n) average case O(log n)
+
+order of time complexities -
+
+O(1) < O(log n) < O(sqrt(n)) < O(n) < O(n log n) < O(n^2) < O(n^3) < O(2^n) < O(n!) < O(n^n)
+
+e.g. int [] arr = new int[n];
+T.C = O(n)
+S.C = O(n)
+
+
