@@ -5,6 +5,7 @@ package dsa_love.array;
 //leetcode 724 
 //input: [1,7,3,6,5,6]
 //output: 3
+// example of prefix sum 
 
 public class a24 {
     // approach 1 :brute force
@@ -30,6 +31,7 @@ public class a24 {
     // }
 
     // approach 2 : left sum of all and right sum of all
+    // prefix sum and suffix sum approach
     // time complexity = O(n)
     // space complexity = O(n)
     static int findPivotIndex(int[] nums) {
@@ -55,6 +57,34 @@ public class a24 {
         return -1;
 
     }
+
+    // // approach 3
+    // // time complexity : O(n)
+    // // space complexity : O(1) -- to avoid space which was used in prefix sum
+    // suffix
+    // // sum approach
+    // static int findPivotIndex(int[] nums) {
+
+    // int totalSum = 0;
+    // int leftSum = 0;
+
+    // for (int num : nums) {
+    // totalSum += num;
+    // }
+
+    // for (int i = 0; i < nums.length; i++) {
+
+    // int rightSum = totalSum - leftSum - nums[i];
+
+    // if (leftSum == rightSum) {
+    // return i;
+    // }
+
+    // leftSum += nums[i];
+    // }
+
+    // return -1;
+    // }
 
     public static void main(String[] args) {
         int[] nums = { 1, 7, 3, 6, 5, 6 };
