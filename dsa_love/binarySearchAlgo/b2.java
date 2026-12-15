@@ -30,11 +30,11 @@ public class b2 {
         int n = nums.length;
         int start = 0;
         int end = n - 1;
-        int mid = start + (end - start) / 2;
         int ans = -1;
 
         while (start <= end) {
-            if (nums[mid] < nums[mid + 1]) {
+            int mid = start + (end - start) / 2;
+            if (mid < n - 1 && nums[mid] < nums[mid + 1]) { // to avoid index out of bound error
                 // ascending order part go to right
                 start = mid + 1;
             } else {
@@ -45,13 +45,12 @@ public class b2 {
                 // left go to left
                 end = mid - 1;
             }
-            mid = start + (end - start) / 2;
         }
         return ans;
     }
 
     public static void main(String[] args) {
-        int[] nums = { 0, 1, 2, 3, 5, 2, 0 };
+        int[] nums = { 0, 1, 2, 3, 5, 6 };
         System.out.println(peakIndexInMountainArray(nums));
 
     }

@@ -15,9 +15,9 @@ public class binarySearchAlgo {
         int start = 0;
         int end = n - 1;
         // int mid = (start + end) / 2;
-        int mid = start + ((end - start) / 2);
 
         while (start <= end) {
+            int mid = start + ((end - start) / 2);
             if (target == arr[mid]) {
                 return mid;
             } else if (target < arr[mid]) {
@@ -25,7 +25,6 @@ public class binarySearchAlgo {
             } else {
                 start = mid + 1;
             }
-            mid = start + ((end - start) / 2);
         }
         return -1;
 

@@ -9,15 +9,13 @@ package dsa_love.binarySearchAlgo;
 
 public class b3 {
     // approach
-    // let l1 = before pivot and l 2 be after pivot
-    // if the last number of array is less than all numbers of l1
-    // and greater than all numbers of l2
+    // let l1 = before pivot
+    // let l2 = after pivot
+    // Every element in L1 (50, 60, 70) is greater than 40.
+    // Every element in L2 (10, 20, 30, 40) is less than or equal to 40.
     // we want l2 ka first element
-    // of arr[mid] < arr[end] it is on l2
-    // store this potential answer and move to right
-    // arr[mid] > arr[end] it is on l1
-    // move to left to find the pivot
-    // no need to check mid
+    // nums[mid] > nums[n-1] We are in L1 Move right
+    // nums[mid] <= nums[n-1] We are in L2 Move left
 
     static int findPivot(int[] nums) {
         int n = nums.length;
@@ -33,11 +31,10 @@ public class b3 {
             int mid = start + (end - start) / 2;
             if (nums[mid] <= nums[n - 1]) {
                 // we are on l2 line
-                // but naswer is on l1 line move to left
+                ans = nums[mid];
+                // move to left
                 end = mid - 1;
             } else {
-                // it is on l1
-                ans = nums[mid];
                 // move right to find the pivot
                 start = mid + 1;
             }

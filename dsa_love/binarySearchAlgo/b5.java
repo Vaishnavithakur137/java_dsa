@@ -7,14 +7,15 @@ package dsa_love.binarySearchAlgo;
 
 public class b5 {
     // approach
-    // sq root will always lie between 0 to n for given target n
-    // go to mid check mid * mid and if it is more than number then go left and
-    // if greter than equal to n then answer can be mid and go right
+    // sq root will always lie between 0 to n/2 for given target n
+    // If mid * mid > n, mid is too big. Search left.
+    // If mid * mid <= n, mid is a possible answer. Save it and search right for a
+    // bigger answer.
 
     // time complexity : O(log n)
     // space complexity : O(1)
 
-    public static int sqrt(int n) {
+    static int sqrt(int n) {
         int start = 1;
         int end = n / 2;
         int ans = -1;
