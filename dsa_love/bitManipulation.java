@@ -1,7 +1,5 @@
 package dsa_love;
 
-import java.rmi.server.Operation;
-
 //lec 26
 public class bitManipulation {
     public static int countSetBits(int n) {
